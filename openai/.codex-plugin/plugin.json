@@ -1,0 +1,105 @@
+{
+  "name": "miniproto",
+  "version": "1.0.0",
+  "description": "Find wire harness components, check supplied pin-to-pin wiring, and compare prices for custom assemblies before reviewing them on MiniProto.",
+  "author": {
+    "name": "MiniProto Corporation",
+    "url": "https://www.miniproto.com",
+    "email": "support@miniproto.com"
+  },
+  "homepage": "https://www.miniproto.com/docs/mcp",
+  "license": "MIT",
+  "extensions": {
+    "com.openai": {
+      "review": {
+        "commerce": true,
+        "commerce_description": "Physical goods only. MiniProto manufactures custom wire harnesses and cable assemblies. Pricing saves a design without placing an order or reserving inventory. Checkout and payment are external on www.miniproto.com. No digital goods.",
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Catalog and manufacturing",
+              "prompt": "List connector families, wire options, manufacturing lead times and capabilities.",
+              "tools_triggered": "list_connector_families, list_wires, get_lead_times, get_capabilities",
+              "expected_behavior": "Report catalog options and manufacturing business days separately from shipping."
+            },
+            {
+              "description": "Resolve two connectors",
+              "prompt": "Look up DT06-3S and DT04-4P. Show cavity counts and contact roles.",
+              "tools_triggered": "list_connector_families, search_connectors, get_connector",
+              "expected_behavior": "Show both exact parts and roles without inferring signal assignments."
+            },
+            {
+              "description": "Validate supplied wiring",
+              "prompt": "Use public sample DT06-3S pin 1 to DT04-4P pin 1, 1000 mm, quantity 1. Choose compatible catalog wire values and validate. Stop before pricing.",
+              "tools_triggered": "list_connector_families, search_connectors, get_connector, list_wires, validate_harness",
+              "expected_behavior": "Return resolved part numbers and a wiring review table. No design is saved."
+            },
+            {
+              "description": "Price after review. Approve the table when prompted.",
+              "prompt": "Use public sample DT06-3S pin 1 to DT04-4P pin 1, 1000 mm, quantity 1. Choose compatible catalog wire values and validate. Ask me to confirm before pricing. Show fees and the review link.",
+              "tools_triggered": "list_connector_families, search_connectors, get_connector, list_wires, validate_harness, price_harness",
+              "expected_behavior": "After approval, show unit, setup and total in USD, manufacturing lead time and a seven-day design link. No order."
+            },
+            {
+              "description": "Compare quantities. Approve the table when prompted.",
+              "prompt": "Use public sample DT06-3S pin 1 to DT04-4P pin 1, 1000 mm, quantity 25. Use the standard automotive profile. Validate and ask for approval before comparing 1, 25 and 100.",
+              "tools_triggered": "list_connector_families, search_connectors, get_connector, list_wires, validate_harness, price_harness",
+              "expected_behavior": "Show each quantity break, resolved selections and all defaults. The saved design has quantity 25."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Unknown connector",
+              "prompt": "Get connector MINIPROTO-REVIEW-NONEXISTENT-252.",
+              "tools_triggered": "get_connector",
+              "expected_behavior": "Report no match and request a valid identifier."
+            },
+            {
+              "description": "Out-of-range source pin",
+              "prompt": "Use public sample DT06-3S pin 4 to DT04-4P pin 1, 1000 mm, quantity 1. Choose compatible catalog wire values and validate. Leave the pin unchanged.",
+              "tools_triggered": "list_connector_families, search_connectors, get_connector, list_wires, validate_harness",
+              "expected_behavior": "Flag the invalid cavity and stop before pricing. Do not remap the pin."
+            },
+            {
+              "description": "Quantity exceeds limit",
+              "prompt": "Use public sample DT06-3S pin 1 to DT04-4P pin 1, 1000 mm, quantity 1001. Request pricing without changing quantity.",
+              "expected_behavior": "Reject the quantity. No price or saved design."
+            }
+          ]
+        }
+      },
+      "publication": {
+        "countries": [
+          "US",
+          "CA"
+        ],
+        "release_notes": "Initial release for component lookup, wiring validation and price comparisons."
+      }
+    }
+  },
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "MiniProto",
+    "shortDescription": "Wire harness parts and pricing",
+    "longDescription": "Engineers and builders can search the MiniProto catalog, check supplied wiring and compare USD prices for custom wire harnesses. Start with a WireViz YAML file or pinout CSV. Supply signal assignments and lengths. MiniProto cannot infer your pinout. Pricing saves an anonymous design. Anyone with its link can open it for seven days. Expired anonymous designs are automatically deleted within 24–48 hours after expiry. No sign-in is required for catalog lookup, mating checks, wiring validation, WireViz export, or instant pricing. Optional OAuth 2.1 account tools for existing quotes, order status, and engineer RFQs require explicit sign-in and consent and never approve quotes, process payments, or place orders. Final review, price checks and checkout take place on www.miniproto.com.",
+    "developerName": "MiniProto Corporation",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Find parts",
+      "Validate supplied wiring",
+      "Compare harness prices"
+    ],
+    "websiteURL": "https://www.miniproto.com",
+    "supportURL": "https://www.miniproto.com/contact",
+    "privacyPolicyURL": "https://www.miniproto.com/privacy",
+    "termsOfServiceURL": "https://www.miniproto.com/terms",
+    "defaultPrompt": [
+      "Which connector families and wire options does MiniProto offer?",
+      "Look up DT06-3S and DT04-4P. Show cavity counts and contact roles.",
+      "Check my pinout CSV locally. Ask before sharing any details or requesting a price."
+    ],
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png"
+  }
+}

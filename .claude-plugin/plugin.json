@@ -1,0 +1,12 @@
+{
+  "name": "miniproto",
+  "version": "1.0.0",
+  "description": "Find wire harness components, check supplied pin-to-pin wiring, and compare prices for custom assemblies before reviewing them on MiniProto.",
+  "author": {
+    "name": "MiniProto Corporation",
+    "url": "https://www.miniproto.com"
+  },
+  "homepage": "https://www.miniproto.com/docs/mcp",
+  "privacyPolicyUrl": "https://www.miniproto.com/privacy",
+  "license": "MIT"
+}

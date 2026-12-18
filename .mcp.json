@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "miniproto": {
+      "type": "http",
+      "url": "https://www.miniproto.com/api/mcp"
+    }
+  }
+}

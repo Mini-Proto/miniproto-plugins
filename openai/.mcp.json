@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "miniproto": {
+      "url": "https://www.miniproto.com/api/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "none"
+          }
+        }
+      }
+    }
+  }
+}

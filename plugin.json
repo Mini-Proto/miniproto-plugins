@@ -1,0 +1,19 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "miniproto",
+  "version": "1.0.0",
+  "description": "Find wire harness components, check supplied pin-to-pin wiring, and compare prices for custom assemblies before reviewing them on MiniProto.",
+  "author": {
+    "name": "MiniProto Corporation",
+    "url": "https://www.miniproto.com"
+  },
+  "homepage": "https://www.miniproto.com/docs/mcp",
+  "license": "MIT",
+  "displayName": "MiniProto",
+  "logo": "assets/icon.png",
+  "suggestedPrompts": [
+    "Which connector families and wire options does MiniProto offer?",
+    "Look up DT06-3S and DT04-4P. Show cavity counts and contact roles.",
+    "Check my pinout CSV locally. Ask before sharing any details or requesting a price."
+  ]
+}

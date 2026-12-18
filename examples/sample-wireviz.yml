@@ -1,0 +1,26 @@
+# One example harness. J2 cavity 4 is unused. Length is in metres.
+connectors:
+  J1:
+    manufacturer: TE Connectivity
+    mpn: DT06-3S
+    type: DEUTSCH DT
+    pincount: 3
+    pinlabels: [VREF, SENSE, RETURN]
+  J2:
+    manufacturer: TE Connectivity
+    mpn: DT04-4P
+    type: DEUTSCH DT
+    pincount: 4
+    pinlabels: [VREF, SENSE, RETURN, NC]
+cables:
+  W1:
+    category: bundle
+    type: GXL
+    gauge: 18 AWG
+    length: 1
+    wirecount: 3
+    colors: [RD, WH, BK]
+connections:
+  - - J1: [1, 2, 3]
+    - W1: [1, 2, 3]
+    - J2: [1, 2, 3]

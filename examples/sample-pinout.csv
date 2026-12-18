@@ -1,0 +1,4 @@
+from_ref,from_mpn,from_pin,to_ref,to_mpn,to_pin,signal,length_mm,wire_family,gauge,color,quantity
+J1,DT06-3S,1,J2,DT04-4P,1,VREF,1000,GXL,18 AWG,Red,1
+J1,DT06-3S,2,J2,DT04-4P,2,SENSE,1000,GXL,18 AWG,White,1
+J1,DT06-3S,3,J2,DT04-4P,3,RETURN,1000,GXL,18 AWG,Black,1

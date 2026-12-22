@@ -30,20 +30,4 @@ Pricing creates an anonymous design. Anyone with the ConfigV2 link can open it f
 
 ## Validate and package
 
-Use Python 3.10+ with PyYAML and jsonschema 4.10+ installed. Run `python3 scripts/validate.py --build` to create and verify `dist/miniproto-openai-plugin.zip`. Run without `--build` to check an existing archive. Only public schemas are downloaded. For offline checks pass `--schemas DIR` with Google's `plugin.json` and the Registry's `server.schema.json`. Maintainers can pass `--tools FILE` to compare the skill against the server's TypeScript registrations. See the [submission checklist](SUBMISSION_CHECKLIST.md) before upload.
-
-## Official MCP Registry publication
-
-The [descriptor](server.json) declares `com.miniproto/harness` version `1.0.0`. The namespace is controlled by **miniproto.com** even though the service runs on www. Only a domain administrator should perform [DNS authentication](https://modelcontextprotocol.io/registry/authentication).
-
-1. Reuse the existing Ed25519 publishing key if one exists. For first setup, in a secure directory **outside this repository**, use OpenSSL 3 or later. The last line computes the public TXT value.
-
-   ```sh
-   umask 077
-   test -e key.pem || openssl genpkey -algorithm Ed25519 -out key.pem
-   printf 'v=MCPv1; k=ed25519; p=%s\n' "$(openssl pkey -in key.pem -pubout -outform DER | tail -c 32 | openssl base64 -A)"
-   ```
-
-2. In the `miniproto.com` zone add **TXT** with host **@** (apex `miniproto.com.`), default TTL and the single value `v=MCPv1; k=ed25519; p=<base64 of the raw 32-byte public key>` from step 1. Use standard Base64 including padding. Leave unrelated TXT records intact. Remove obsolete MCP keys when rotating. Do not use `www` or a selector subdomain.
-3. Check `dig +short TXT miniproto.com` for the exact record after propagation. The Registry CLI syntax is `mcp-publisher login dns --domain miniproto.com --private-key <hex-encoded-Ed25519-seed>`. Follow the linked guide on a trusted, isolated machine using the matching 32-byte seed. The placeholder represents private hexadecimal material, distinct from the public TXT value. Keep signing material out of logs, history and this repository.
-4. After approval and deployment checks, run `mcp-publisher publish` from this directory. Verify the Registry entry for `com.miniproto/harness` at version `1.0.0`.
+Use Python 3.10+ with PyYAML and jsonschema 4.10+ installed. Run `python3 scripts/validate.py --build` to create and verify `dist/miniproto-openai-plugin.zip`. Run without `--build` to check an existing archive. Only public schemas are downloaded. For offline checks pass `--schemas DIR` with Google's `plugin.json` and the Registry's `server.schema.json`. Maintainers can pass `--tools FILE` to compare the skill against the server's TypeScript registrations.

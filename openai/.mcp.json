@@ -5,7 +5,12 @@
       "extensions": {
         "com.openai": {
           "auth": {
-            "type": "none"
+            "type": "mixed",
+            "authorizationUrl": "https://www.miniproto.com/oauth/authorize",
+            "tokenUrl": "https://www.miniproto.com/oauth/token",
+            "client": {
+              "mode": "cimd"
+            }
           }
         }
       }

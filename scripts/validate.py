@@ -25,7 +25,7 @@ get_lead_times get_capabilities validate_harness price_harness""".split())
 PACKAGE = {name: name for name in (ICON, SKILL, "LICENSE")}
 PACKAGE.update({".codex-plugin/plugin.json": "openai/.codex-plugin/plugin.json", ".mcp.json": "openai/.mcp.json"})
 FILES = set(PACKAGE.values()) | {
-    "README.md", "SUBMISSION_CHECKLIST.md", ".gitignore", ".claude-plugin/plugin.json", ".mcp.json",
+    "README.md", ".gitignore", ".claude-plugin/plugin.json", ".mcp.json",
     "cursor/mcp.json", "plugin.json", "mcp_config.json", "server.json",
     "examples/sample-pinout.csv", "examples/sample-wireviz.yml", "scripts/validate.py",
 }
@@ -99,7 +99,12 @@ def validate_manifest(data, schemas):
         "cursor/mcp.json": {"url": URL},
         "mcp_config.json": {"serverUrl": URL},
         "openai/.mcp.json": {"url": URL,
-                            "extensions": {"com.openai": {"auth": {"type": "none"}}}},
+                            "extensions": {"com.openai": {"auth": {
+                                "type": "mixed",
+                                "authorizationUrl": HOST + "/oauth/authorize",
+                                "tokenUrl": HOST + "/oauth/token",
+                                "client": {"mode": "cimd"},
+                            }}}},
     }.items():
         expected = {"mcpServers": {"miniproto": config}}
         check(docs[name] == expected, name)
